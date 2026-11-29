@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161922">
+<title>GACN 小鎮重播</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="title"><span class="logo">🏘️</span><div class="ttxt"><b id="title">GACN 小鎮重播</b><small id="subtitle"></small></div></div>
+    <div class="clock"><b id="clock">--</b><small id="stepinfo"></small></div>
+  </header>
+
+  <main id="stage">
+    <canvas id="map" tabindex="0" aria-label="小鎮地圖"></canvas>
+    <div id="mapbtns">
+      <button id="btnZoomIn" aria-label="放大">＋</button>
+      <button id="btnZoomOut" aria-label="縮小">－</button>
+      <button id="btnReset" aria-label="重設視角" class="txt">重設</button>
+    </div>
+    <div id="followchip" hidden>
+      <div class="fc-head"><b id="fcName"></b><button id="fcStop" aria-label="取消跟隨">✕</button></div>
+      <div id="fcAct"></div>
+      <div id="fcLoc"></div>
+      <div id="fcSay"></div>
+    </div>
+    <div id="maphint">單指拖曳平移・雙指縮放・點角色跟隨・連點兩下重設</div>
+  </main>
+
+  <section id="controls">
+    <div class="sliderwrap">
+      <div id="ticks" aria-hidden="true"></div>
+      <input id="slider" type="range" min="0" max="1000" step="1" value="0" aria-label="時間軸">
+    </div>
+    <div class="ctlrow">
+      <div class="grp">
+        <button id="btnPrev" aria-label="上一步">⏮</button>
+        <button id="btnPlay" class="primary" aria-label="播放">▶</button>
+        <button id="btnNext" aria-label="下一步">⏭</button>
+      </div>
+      <div class="grp seg" id="speeds" role="group" aria-label="播放速度">
+        <button data-s="1">1x</button><button data-s="2">2x</button><button data-s="4">4x</button><button data-s="8">8x</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel">
+    <nav id="tabs" role="tablist">
+      <button data-tab="agents" class="on" role="tab">角色</button>
+      <button data-tab="chat" role="tab">目前對話<i id="chatbadge" hidden></i></button>
+      <button data-tab="log" role="tab">完整紀錄</button>
+    </nav>
+    <div id="pane-agents" class="pane on">
+      <div id="agentcard" hidden></div>
+      <ul id="agentlist"></ul>
+    </div>
+    <div id="pane-chat" class="pane"></div>
+    <div id="pane-log" class="pane">
+      <div class="logbar"><label><input type="checkbox" id="logOnlyFollow"> 只看跟隨角色</label><span id="logCount"></span></div>
+      <div id="loglist"></div>
+    </div>
+  </section>
+
+  <div id="loading"><div class="spin"></div><div id="loadmsg">載入重播資料…</div><div id="loaderr" hidden></div></div>
+  <div id="toast" hidden></div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
